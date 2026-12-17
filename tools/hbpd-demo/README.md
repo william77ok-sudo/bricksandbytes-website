@@ -28,4 +28,4 @@ node ../bricksandbytes-website/tools/hbpd-demo/gen.mjs <out-dir> ../bricksandbyt
 
 ## Privacy
 
-The page sends nothing and saves nothing, apart from the Quick or Detailed choice, which is stored in the visitor's own browser. The only call to action is an email link, "Request early access", to support@bytesandbricks.co.uk. It asks visitors not to send addresses, plans or sensitive documents.
+The page sends nothing and saves nothing, apart from the Quick or Detailed choice, which is stored in the visitor's own browser. The calls to action link to the product and order pages.

@@ -9,7 +9,7 @@ const ICON = readFileSync(`${S}/icon.html`, 'utf8');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PROV = {
-  homeowner: 'Provided by you',
+  homeowner: 'From the example household',
   official: 'Official general guidance',
   typical: 'Typical practice',
   suggestion: 'AI-generated suggestion — not confirmed',
@@ -97,14 +97,14 @@ function stageSection(id, idx) {
 
   <fieldset class="checklist">
     <legend>Stage ${s.number} checklist</legend>
-    ${s.checklist.map((c) => `<label><input type="checkbox" data-checklist="${checklistId}" value="${esc(c.text)}"> ${esc(c.text)}</label>`).join('\n    ')}
+    ${s.checklist.map((c) => `<label><input type="checkbox" data-checklist="${checklistId}" value="${esc(D.nextActions[c.id] ?? c.text)}"> ${esc(c.text)}</label>`).join('\n    ')}
     <p class="small">Ticks in this sample are not saved. In the full app, your answers, ticks and progress are saved on your device.</p>
   </fieldset>
 
   <p class="limits"><strong>What HBPD does not do:</strong> ${esc(s.limits)}</p>
   ${idx < DEMO_IDS.length - 1
     ? `<p class="stage-next"><a class="button button-ink" href="#stage-${DEMO_NUMS[idx + 1]}" data-goto="${DEMO_NUMS[idx + 1]}">Next sample stage: ${esc(D.stages[DEMO_IDS[idx + 1]].stage.shortTitle)} →</a></p>`
-    : `<p class="stage-next"><a class="button button-primary" href="${esc(MAILTO)}">Request early access →</a></p>`}
+    : `<p class="stage-next"><a class="button button-primary" href="${BUY}">Get the full guide · £19 →</a></p>`}
 </section>`;
 }
 
@@ -117,21 +117,7 @@ function pathway() {
   }).join('');
 }
 
-const MAILTO_BODY = [
-  'Hello, I tried the HBPD sample extension and would like to request early access.',
-  '',
-  'These details are optional:',
-  'Name: ',
-  'Type of home project: ',
-  'Current project stage: ',
-  'Device I would use: ',
-  'Email address I would like considered for access: ',
-  'What I found useful, or where I would like more help: ',
-  '',
-  'Please do not send home addresses, plans or sensitive documents at this stage.',
-  'I understand that requesting access does not guarantee it, and access requires individual approval.',
-].join('\r\n');
-const MAILTO = `mailto:support@bytesandbricks.co.uk?subject=${encodeURIComponent('HBPD early access request')}&body=${encodeURIComponent(MAILTO_BODY)}`;
+const BUY = '/products/homeowner-build-pathway/buy/';
 
 const TITLE = 'Try a sample extension | Homeowner Build Pathway | Bytes &amp; Bricks';
 const DESC = 'Try Homeowner Build Pathway with a fictional two-storey side extension in England. Explore Quick and Detailed guidance, checklists and building control inspection checks. No sign-in needed.';
@@ -148,7 +134,7 @@ const html = `<!doctype html>
 </head><body data-mode="quick"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/" aria-label="Bytes &amp; Bricks — AI Software Studio"><img src="/assets/icon-192.png" alt=""><span>Bytes &amp; Bricks</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/products/homeowner-build-pathway/" aria-current="page">HBPD</a><a href="/products/bytes-and-bricks/">The game</a><a href="/products/">Products</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-contact" href="/relay/">Relay Demo</a></nav></div></header>
 <main id="main">
 <!-- Generated from the HBPD app's own content (stages, rules, demo profile, illustration). Do not hand-edit wording; regenerate when app content changes. Content review date: ${D.CONTENT_REVIEW_DATE}. -->
-<section class="hero product-hero demo-hero"><div class="shell"><a class="back-link" href="/products/homeowner-build-pathway/">← Homeowner Build Pathway</a><p class="eyebrow">HBPD · Sample project</p><span class="status status-audit">Beta — improving with homeowner feedback</span><h1>Try a sample extension.</h1><p class="hero-copy">Homeowner Build Pathway helps you see what comes next in your home building project in England. Try a sample extension, explore the guidance and checklists, and tell us where you’d like more help. We’ll use feedback from early users to decide what to improve next.</p><div class="actions"><a class="button button-primary" href="#stage-${DEMO_NUMS[0]}" data-goto="${DEMO_NUMS[0]}">Start the sample</a><a class="button button-secondary" href="${esc(MAILTO)}">Request early access</a></div><p class="availability-note">No sign-in needed. Nothing you do on this page is saved or sent anywhere.</p></div></section>
+<section class="hero product-hero demo-hero"><div class="shell"><a class="back-link" href="/products/homeowner-build-pathway/">← Homeowner Build Pathway</a><p class="eyebrow">Free sample</p><h1>Try it with a sample extension.</h1><p class="hero-copy">Look round three stages of a fictional project. Read the guidance, tick things off and see the next step change.</p><div class="actions"><a class="button button-primary" href="#stage-${DEMO_NUMS[0]}" data-goto="${DEMO_NUMS[0]}">Start the sample</a><a class="button button-secondary" href="/products/homeowner-build-pathway/">About the full guide</a></div><p class="availability-note">No sign-in needed. Nothing you do on this page is saved or sent anywhere.</p></div></section>
 
 <section class="section section-white demo-intro"><div class="shell demo-intro-grid">
   <div class="sample-card">
@@ -181,12 +167,10 @@ const html = `<!doctype html>
   ${DEMO_IDS.map(stageSection).join('\n')}
 </div></section>
 
-<section class="section section-dark" id="early-access"><div class="shell split"><div><p class="eyebrow">Early access</p><h2>Want to use HBPD on your own project?</h2></div><div>
-  <p class="lead">The full app covers all 20 stages, tailored to your answers about your own home.</p>
-  <ul class="full-list"><li>All 20 stages, with Quick and Detailed guidance</li><li>A pathway tailored to your answers</li><li>Named projects saved on your device</li><li>A printable project summary you can save as a PDF</li></ul>
-  <p>HBPD is in beta. We’re improving it based on homeowner feedback. Email us to request early access and, if you like, tell us what you found useful or where you would like more help.</p>
-  <div class="actions"><a class="button button-primary" href="${esc(MAILTO)}">Request early access</a></div>
-  <p class="availability-note">No configured mail app? Write to support@bytesandbricks.co.uk with the subject “HBPD early access request”. All details are optional. Please do not send home addresses, plans or sensitive documents. Access is provided only after individual approval. See our <a href="/legal/privacy.html">privacy information</a>.</p>
+<section class="section section-dark" id="full-guide"><div class="shell split"><div><p class="eyebrow">The full guide</p><h2>Ready to do this for your own home?</h2></div><div>
+  <p class="lead">£19 once. No subscription. Full refund within 14 days.</p>
+  <ul class="full-list"><li>All 20 stages, fitted to your answers</li><li>Your progress saved to your account for 24 months</li><li>A summary to print or save as a PDF</li></ul>
+  <div class="actions"><a class="button button-primary" href="${BUY}">Get the full guide · £19</a></div>
 </div></div></section>
 
 <section class="section"><div class="shell"><div class="notice"><strong>Guidance to support your project.</strong><p>HBPD does not replace designers, engineers, builders or Building Control. Requirements depend on your property and work; the app does not guarantee costs, permission, compliance or outcomes. Confirm requirements with the relevant professionals and authorities.</p><p>The tailored pathway currently covers England. Official sources were last reviewed on ${esc(longDate(D.CONTENT_REVIEW_DATE))}.</p></div></div></section>

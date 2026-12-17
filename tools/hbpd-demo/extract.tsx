@@ -14,6 +14,8 @@ const glossaryMod = await import(`${R}/content/glossary.ts`);
 const { ROLE_BY_ID } = await import(`${R}/content/roles.ts`);
 const sourcesMod = await import(`${R}/content/sources.ts`);
 
+const { NEXT_ACTIONS } = await import(`${R}/content/actions.ts`);
+
 const ids = ['planning', 'party-wall', 'groundworks'];
 const a = assessStages(DEMO_PROFILE);
 const out: any = { DEMO_DESCRIPTION, INSPECTION_EXPLAINER, phases: PHASES, open: openItems(DEMO_PROFILE), allStages: STAGES.map((s: any) => ({ n: s.number, id: s.id, phase: s.phase, short: s.shortTitle, title: s.title })), stages: {} };
@@ -22,6 +24,7 @@ for (const id of ids) {
   const q = quickView(s, {});
   out.stages[id] = { stage: s, assessment: a[id], quick: { ...q, contacts: q.contacts.map((r: any) => r.name) }, practice: PRACTICE[id], extra: EXTRA_STATEMENTS[id] ?? [], roles: s.whoInvolved.map((r: string) => ROLE_BY_ID[r].name) };
 }
+out.nextActions = NEXT_ACTIONS;
 out.glossaryExports = Object.keys(glossaryMod);
 out.sourcesExports = Object.keys(sourcesMod);
 const g = Object.values(glossaryMod).find((v: any) => Array.isArray(v)) as any[];
