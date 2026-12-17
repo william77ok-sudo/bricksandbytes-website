@@ -98,7 +98,7 @@ function stageSection(id, idx) {
   <fieldset class="checklist">
     <legend>Stage ${s.number} checklist</legend>
     ${s.checklist.map((c) => `<label><input type="checkbox" data-checklist="${checklistId}" value="${esc(c.text)}"> ${esc(c.text)}</label>`).join('\n    ')}
-    <p class="small">Ticks in this sample are not saved. In the full app, your answers, ticks and progress are saved on your device.</p>
+    <p class="small">Ticks in this sample are not saved. The full app saves your answers, ticks and progress.</p>
   </fieldset>
 
   <p class="limits"><strong>What Homeowner Build Pathway does not do:</strong> ${esc(s.limits)}</p>
@@ -183,7 +183,7 @@ const html = `<!doctype html>
 
 <section class="section section-dark" id="early-access"><div class="shell split"><div><p class="eyebrow">Early access</p><h2>Want to use Homeowner Build Pathway on your own project?</h2></div><div>
   <p class="lead">The full app covers all 20 stages, tailored to your answers about your own home.</p>
-  <ul class="full-list"><li>All 20 stages, with Quick and Detailed guidance</li><li>A pathway tailored to your answers</li><li>Named projects saved on your device</li><li>A printable project summary you can save as a PDF</li></ul>
+  <ul class="full-list"><li>All 20 stages, with Quick and Detailed guidance</li><li>A pathway tailored to your answers</li><li>Saved projects you can name and reopen</li><li>A printable project summary you can save as a PDF</li></ul>
   <p>Homeowner Build Pathway is in beta. We’re improving it based on homeowner feedback. Email us to request early access and, if you like, tell us what you found useful or where you would like more help.</p>
   <div class="actions"><a class="button button-primary" href="${esc(MAILTO)}">Request early access</a></div>
   <p class="availability-note">No configured mail app? Write to support@bytesandbricks.co.uk with the subject “HBP early access request”. All details are optional. Please do not send home addresses, plans or sensitive documents. Access is provided only after individual approval. See our <a href="/legal/privacy.html">privacy information</a>.</p>
