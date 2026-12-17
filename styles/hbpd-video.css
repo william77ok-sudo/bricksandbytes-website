@@ -1,0 +1,5 @@
+/* Walkthrough video on the Homeowner Build Pathway product page. */
+.hbpd-video { margin: 0; justify-self: center; text-align: center; scroll-margin-top: 100px; }
+.hbpd-video video { display: block; width: auto; height: min(640px, 76vh); max-width: 100%; aspect-ratio: 780 / 1810; border-radius: 22px; background: #101817; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
+.hbpd-video figcaption { margin-top: 12px; color: #afbdd0; font-size: .95rem; }
+@media (max-width: 860px) { .hbpd-video { margin: 12px auto 0; } .hbpd-video video { height: min(560px, 74vh); margin: 0 auto; } }
