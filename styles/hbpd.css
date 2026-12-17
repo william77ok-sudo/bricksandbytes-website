@@ -1,7 +1,4 @@
 /* Homeowner Build Pathway product, order and thank-you pages. */
-.hbpd-video { margin: 0; justify-self: center; text-align: center; }
-.hbpd-video video { display: block; width: auto; height: min(640px, 76vh); max-width: 100%; aspect-ratio: 780 / 1810; border-radius: 22px; background: #101817; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
-.hbpd-video figcaption { margin-top: 12px; color: #afbdd0; font-size: .95rem; }
 .offer { display: grid; grid-template-columns: auto 1fr; gap: 32px 72px; align-items: center; padding: 44px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
 .offer-price { margin: 0; font-size: clamp(3.2rem, 8vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
 .offer-terms { margin: 8px 0 0; color: var(--muted); }
@@ -21,4 +18,4 @@
 .steps li { margin: 14px 0; }
 .prose a.button { color: white; }
 [hidden] { display: none !important; }
-@media (max-width: 860px) { .offer, .order { grid-template-columns: 1fr; } .offer { padding: 26px; } .order-card { position: static; } .hbpd-video { margin-top: 12px; } .hbpd-video video { height: min(560px, 74vh); } }
+@media (max-width: 860px) { .offer, .order { grid-template-columns: 1fr; } .offer { padding: 26px; } .order-card { position: static; } }
