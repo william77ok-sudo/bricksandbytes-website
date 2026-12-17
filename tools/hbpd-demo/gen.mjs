@@ -101,7 +101,7 @@ function stageSection(id, idx) {
     <p class="small">Ticks in this sample are not saved. In the full app, your answers, ticks and progress are saved on your device.</p>
   </fieldset>
 
-  <p class="limits"><strong>What HBPD does not do:</strong> ${esc(s.limits)}</p>
+  <p class="limits"><strong>What Homeowner Build Pathway does not do:</strong> ${esc(s.limits)}</p>
   ${idx < DEMO_IDS.length - 1
     ? `<p class="stage-next"><a class="button button-ink" href="#stage-${DEMO_NUMS[idx + 1]}" data-goto="${DEMO_NUMS[idx + 1]}">Next sample stage: ${esc(D.stages[DEMO_IDS[idx + 1]].stage.shortTitle)} →</a></p>`
     : `<p class="stage-next"><a class="button button-primary" href="${esc(MAILTO)}">Request early access →</a></p>`}
@@ -118,7 +118,7 @@ function pathway() {
 }
 
 const MAILTO_BODY = [
-  'Hello, I tried the HBPD sample extension and would like to request early access.',
+  'Hello, I tried the HBP sample extension and would like to request early access.',
   '',
   'These details are optional:',
   'Name: ',
@@ -131,7 +131,7 @@ const MAILTO_BODY = [
   'Please do not send home addresses, plans or sensitive documents at this stage.',
   'I understand that requesting access does not guarantee it, and access requires individual approval.',
 ].join('\r\n');
-const MAILTO = `mailto:support@bytesandbricks.co.uk?subject=${encodeURIComponent('HBPD early access request')}&body=${encodeURIComponent(MAILTO_BODY)}`;
+const MAILTO = `mailto:support@bytesandbricks.co.uk?subject=${encodeURIComponent('HBP early access request')}&body=${encodeURIComponent(MAILTO_BODY)}`;
 
 const TITLE = 'Try a sample extension | Homeowner Build Pathway | Bytes &amp; Bricks';
 const DESC = 'Try Homeowner Build Pathway with a fictional two-storey side extension in England. Explore Quick and Detailed guidance, checklists and building control inspection checks. No sign-in needed.';
@@ -145,10 +145,10 @@ const html = `<!doctype html>
 <meta property="og:title" content="${TITLE}"><meta property="og:description" content="${DESC}"><meta property="og:type" content="website"><meta property="og:image" content="https://bytesandbricks.co.uk/assets/bytes-and-bricks-social.jpg"><meta property="og:image:alt" content="Bytes and Bricks studio logo"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${TITLE}"><meta name="twitter:description" content="${DESC}"><meta name="twitter:image" content="https://bytesandbricks.co.uk/assets/bytes-and-bricks-social.jpg">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#031126"><link rel="stylesheet" href="/styles/main.css?v=20261126-hero-clicks"><link rel="stylesheet" href="/products/homeowner-build-pathway/demo/demo.css">
-</head><body data-mode="quick"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/" aria-label="Bytes &amp; Bricks — AI Software Studio"><img src="/assets/icon-192.png" alt=""><span>Bytes &amp; Bricks</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/products/homeowner-build-pathway/" aria-current="page">HBPD</a><a href="/products/bytes-and-bricks/">The game</a><a href="/products/">Products</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-contact" href="/relay/">Relay Demo</a></nav></div></header>
+</head><body data-mode="quick"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/" aria-label="Bytes &amp; Bricks — AI Software Studio"><img src="/assets/icon-192.png" alt=""><span>Bytes &amp; Bricks</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/products/homeowner-build-pathway/" aria-current="page">HBP</a><a href="/products/bytes-and-bricks/">The game</a><a href="/products/">Products</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="nav-contact" href="/relay/">Relay Demo</a></nav></div></header>
 <main id="main">
 <!-- Generated from the HBPD app's own content (stages, rules, demo profile, illustration). Do not hand-edit wording; regenerate when app content changes. Content review date: ${D.CONTENT_REVIEW_DATE}. -->
-<section class="hero product-hero demo-hero"><div class="shell"><a class="back-link" href="/products/homeowner-build-pathway/">← Homeowner Build Pathway</a><p class="eyebrow">HBPD · Sample project</p><span class="status status-audit">Beta — improving with homeowner feedback</span><h1>Try a sample extension.</h1><p class="hero-copy">Homeowner Build Pathway helps you see what comes next in your home building project in England. Try a sample extension, explore the guidance and checklists, and tell us where you’d like more help. We’ll use feedback from early users to decide what to improve next.</p><div class="actions"><a class="button button-primary" href="#stage-${DEMO_NUMS[0]}" data-goto="${DEMO_NUMS[0]}">Start the sample</a><a class="button button-secondary" href="${esc(MAILTO)}">Request early access</a></div><p class="availability-note">No sign-in needed. Nothing you do on this page is saved or sent anywhere.</p></div></section>
+<section class="hero product-hero demo-hero"><div class="shell"><a class="back-link" href="/products/homeowner-build-pathway/">← Homeowner Build Pathway</a><p class="eyebrow">HBP · Sample project</p><span class="status status-audit">Beta — improving with homeowner feedback</span><h1>Try a sample extension.</h1><p class="hero-copy">Homeowner Build Pathway helps you see what comes next in your home building project in England. Try a sample extension, explore the guidance and checklists, and tell us where you’d like more help. We’ll use feedback from early users to decide what to improve next.</p><div class="actions"><a class="button button-primary" href="#stage-${DEMO_NUMS[0]}" data-goto="${DEMO_NUMS[0]}">Start the sample</a><a class="button button-secondary" href="${esc(MAILTO)}">Request early access</a></div><p class="availability-note">No sign-in needed. Nothing you do on this page is saved or sent anywhere.</p></div></section>
 
 <section class="section section-white demo-intro"><div class="shell demo-intro-grid">
   <div class="sample-card">
@@ -181,15 +181,15 @@ const html = `<!doctype html>
   ${DEMO_IDS.map(stageSection).join('\n')}
 </div></section>
 
-<section class="section section-dark" id="early-access"><div class="shell split"><div><p class="eyebrow">Early access</p><h2>Want to use HBPD on your own project?</h2></div><div>
+<section class="section section-dark" id="early-access"><div class="shell split"><div><p class="eyebrow">Early access</p><h2>Want to use Homeowner Build Pathway on your own project?</h2></div><div>
   <p class="lead">The full app covers all 20 stages, tailored to your answers about your own home.</p>
   <ul class="full-list"><li>All 20 stages, with Quick and Detailed guidance</li><li>A pathway tailored to your answers</li><li>Named projects saved on your device</li><li>A printable project summary you can save as a PDF</li></ul>
-  <p>HBPD is in beta. We’re improving it based on homeowner feedback. Email us to request early access and, if you like, tell us what you found useful or where you would like more help.</p>
+  <p>Homeowner Build Pathway is in beta. We’re improving it based on homeowner feedback. Email us to request early access and, if you like, tell us what you found useful or where you would like more help.</p>
   <div class="actions"><a class="button button-primary" href="${esc(MAILTO)}">Request early access</a></div>
-  <p class="availability-note">No configured mail app? Write to support@bytesandbricks.co.uk with the subject “HBPD early access request”. All details are optional. Please do not send home addresses, plans or sensitive documents. Access is provided only after individual approval. See our <a href="/legal/privacy.html">privacy information</a>.</p>
+  <p class="availability-note">No configured mail app? Write to support@bytesandbricks.co.uk with the subject “HBP early access request”. All details are optional. Please do not send home addresses, plans or sensitive documents. Access is provided only after individual approval. See our <a href="/legal/privacy.html">privacy information</a>.</p>
 </div></div></section>
 
-<section class="section"><div class="shell"><div class="notice"><strong>Guidance to support your project.</strong><p>HBPD does not replace designers, engineers, builders or Building Control. Requirements depend on your property and work; the app does not guarantee costs, permission, compliance or outcomes. Confirm requirements with the relevant professionals and authorities.</p><p>The tailored pathway currently covers England. Official sources were last reviewed on ${esc(longDate(D.CONTENT_REVIEW_DATE))}.</p></div></div></section>
+<section class="section"><div class="shell"><div class="notice"><strong>Guidance to support your project.</strong><p>Homeowner Build Pathway does not replace designers, engineers, builders or Building Control. Requirements depend on your property and work; the app does not guarantee costs, permission, compliance or outcomes. Confirm requirements with the relevant professionals and authorities.</p><p>The tailored pathway currently covers England. Official sources were last reviewed on ${esc(longDate(D.CONTENT_REVIEW_DATE))}.</p></div></div></section>
 </main><footer class="site-footer"><div class="shell"><div class="footer-grid"><div><img class="footer-logo" src="/assets/bytes-and-bricks-logo.webp" alt="Bytes &amp; Bricks — AI Software Studio"><p class="footer-copy">Practical AI software that turns complex information into clear business decisions.</p></div><div><p class="footer-title">Explore</p><div class="footer-links"><a href="/products/homeowner-build-pathway/">Homeowner Build Pathway</a><a href="/products/bytes-and-bricks/">Bytes and Bricks game</a><a href="/products/">All products</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/relay/">Relay demo</a></div></div><div><p class="footer-title">Legal</p><div class="footer-links"><a href="/legal/privacy.html">Privacy</a><a href="/legal/terms.html">Terms</a><a href="/legal/privacy.html#cookies">Cookies</a></div></div></div><div class="copyright"><span>© 2026 Bytes and Bricks Studio Ltd. All rights reserved.</span><span>AI Software Studio</span></div></div></footer><script src="/scripts/main.js"></script><script src="/products/homeowner-build-pathway/demo/demo.js"></script></body></html>
 `;
 mkdirSync(OUT, { recursive: true });
